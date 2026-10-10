@@ -1,4 +1,4 @@
-package com.example.financeapp
+package com.example.alarmclockapp
 
 import org.junit.Test
 

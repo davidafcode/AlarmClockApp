@@ -1,4 +1,4 @@
-package com.example.financeapp
+package com.example.alarmclockapp
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

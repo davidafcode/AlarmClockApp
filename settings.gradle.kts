@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FinanceApp"
+rootProject.name = "AlarmClockApp"
 include(":app")
  
