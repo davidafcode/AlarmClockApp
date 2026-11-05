@@ -5,15 +5,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.NavigationBar
@@ -22,7 +18,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -37,11 +32,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreTime
 import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.runtime.mutableIntStateOf
 import com.example.alarmclockapp.ui.theme.AlarmClockAppTheme
 import kotlinx.coroutines.delay
 import java.time.LocalTime
@@ -54,13 +48,24 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AlarmClockAppTheme {
+                var selectedTab by remember {
+                    mutableIntStateOf(0)}
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     bottomBar = {
-                        BottomMenu()
+                        BottomMenu(
+                            selectedTab = selectedTab,
+                            onTabSelected = {nuevoIndice -> selectedTab = nuevoIndice}
+                        )
                     }
                 ) { innerPadding ->
-                    Display(innerPadding = innerPadding)
+                    when (selectedTab) {
+                        0 -> Display(innerPadding = innerPadding)
+                        1 -> AlarmScreen(innerPadding = innerPadding)
+                        2 -> TimerScreen ( innerPadding = innerPadding)
+                        3 -> StopwatchScreen(innerPadding = innerPadding)
+
+                    }
                 }
             }
         }
@@ -95,7 +100,7 @@ fun Display(innerPadding: PaddingValues = PaddingValues(0.dp)){
         }
     }
 
-    val formatter = DateTimeFormatter.ofPattern("HH:mm:ss")
+    val formatter = remember {DateTimeFormatter.ofPattern("HH:mm:ss")}
     val timeString = currentTime.format(formatter)
     Column(
         modifier = Modifier
@@ -111,7 +116,7 @@ fun Display(innerPadding: PaddingValues = PaddingValues(0.dp)){
             fontWeight = FontWeight.Bold,
             color = Color(0xFFCFBABA)
             )
-        Spacer(modifier = Modifier.padding(60.dp))
+        Spacer(modifier = Modifier.height(60.dp))
         Text(text = timeString,
             fontSize = 60.sp,
             color = Color(0xFFCFBABA))
@@ -122,52 +127,35 @@ fun Display(innerPadding: PaddingValues = PaddingValues(0.dp)){
 
 @Preview
 @Composable
-fun BottomMenu() {
+fun BottomMenu(
+    selectedTab: Int = 0,
+    onTabSelected: (Int) -> Unit = {}
+) {
     NavigationBar (
     ){
         NavigationBarItem(
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.Schedule,
-                    contentDescription = "Reloj"
-                )
-            },
+            icon = { Icon(imageVector = Icons.Default.Schedule, contentDescription = "Reloj")},
             label = { Text("Reloj") },
-            selected = true,
-            onClick = { /* TODO */ }
+            selected = selectedTab == 0,
+            onClick = { onTabSelected(0) }
         )
         NavigationBarItem(
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.Alarm,
-                    contentDescription = "Alarma"
-                )
-            },
+            icon = { Icon(imageVector = Icons.Default.Alarm, contentDescription = "Alarma")},
             label = { Text("Alarma") },
-            selected = false,
-            onClick = { /* TODO */ }
+            selected = selectedTab == 1,
+            onClick = { onTabSelected(1) }
         )
         NavigationBarItem(
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.Timer,
-                    contentDescription = "Temporizador"
-                )
-            },
+            icon = {Icon(imageVector = Icons.Default.Timer, contentDescription = "Temporizador") },
             label = { Text("Temporizador") },
-            selected = false,
-            onClick = { /* TODO */ }
+            selected = selectedTab == 2,
+            onClick = { onTabSelected(2) }
         )
         NavigationBarItem(
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.MoreTime,
-                    contentDescription = "Cronómetro"
-                )
-            },
+            icon = {Icon(imageVector = Icons.Default.MoreTime, contentDescription = "Cronómetro") },
             label = { Text("Cronómetro") },
-            selected = false,
-            onClick = { /* TODO */ }
+            selected = selectedTab == 3,
+            onClick = { onTabSelected(3) }
         )
     }
 }
