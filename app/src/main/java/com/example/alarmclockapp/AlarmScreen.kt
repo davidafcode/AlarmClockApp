@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.example.alarmclockapp.ui.theme.myBackgroundColor
 
 data class AlarmItem(
     val id: Int,
@@ -92,8 +93,8 @@ fun AlarmCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text(text = alarm.time, fontSize = 36.sp, fontWeight = FontWeight.Bold)
-                Text(text= alarm.label, fontSize = 14.sp)
+                Text(text = alarm.time, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = myBackgroundColor)
+                Text(text= alarm.label, fontSize = 14.sp, color = myBackgroundColor)
             }
             Switch(
                 checked = alarm.isEnabled,
