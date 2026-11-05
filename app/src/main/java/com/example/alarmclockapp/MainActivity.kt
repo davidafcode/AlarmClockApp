@@ -114,12 +114,10 @@ fun ClockScreen(innerPadding: PaddingValues = PaddingValues(0.dp)){
             text = stringResource(R.string.clock_title),
             fontSize = 40.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFFCFBABA)
             )
         Spacer(modifier = Modifier.height(60.dp))
         Text(text = timeString,
             fontSize = 60.sp,
-            color = Color(0xFFCFBABA)
         )
 
 
