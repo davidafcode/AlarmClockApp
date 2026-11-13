@@ -21,11 +21,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
-private val ChronosBlack = Color(0xFF080A09)
-private val ChronosAmber = Color(0xFFFFA500)
-private val ChronosOrange = Color(0xFFE85B12)
-private val ChronosGreen = Color(0xFF78D64B)
-private val ChronosWhite = Color(0xFFE9E9DF)
+private val ChronosBlack = Color(0xFF26001B)
+private val ChronosAmber = Color(0xFF6D55B5)
+private val ChronosOrange = Color(0xFF6D55B5)
+private val ChronosGreen = Color(0xFF8B78B8)
+private val ChronosWhite = Color(0xFFECE5EF)
 
 @Composable
 fun StopwatchScreen(innerPadding: PaddingValues) {
@@ -67,7 +67,7 @@ fun StopwatchScreen(innerPadding: PaddingValues) {
                 .fillMaxWidth()
                 .background(
                     Brush.horizontalGradient(
-                        listOf(ChronosOrange, Color(0xFF7D9B24), ChronosGreen)
+                        listOf(ChronosAmber, ChronosGreen, ChronosAmber)
                     )
                 )
                 .padding(2.dp)
@@ -75,15 +75,15 @@ fun StopwatchScreen(innerPadding: PaddingValues) {
                 .padding(14.dp)
         ) {
             Text(
-                text = "CHRONOS",
+                text = "CRONÓMETRO",
                 color = ChronosWhite,
                 fontSize = 25.sp,
                 fontWeight = FontWeight.Black,
-                letterSpacing = 3.sp
+                letterSpacing = 20.sp
             )
 
             Text(
-                text = "TIME CONTROL SYSTEM  /  CHRONOMETER",
+                text = "SISTEMA DE CONTROL DEL TIEMPO /  CRONÓMETRO",
                 color = ChronosAmber,
                 fontSize = 10.sp,
                 letterSpacing = 1.5.sp
@@ -105,7 +105,7 @@ fun StopwatchScreen(innerPadding: PaddingValues) {
                     ),
                     CutCornerShape(16.dp)
                 )
-                .background(Color(0xFF10130F))
+                .background(Color(0xFFECE5EF))
                 .padding(vertical = 28.dp, horizontal = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -131,7 +131,7 @@ fun StopwatchScreen(innerPadding: PaddingValues) {
                 timeText = "$timeText:${centiseconds.toString().padStart(2, '0')}",
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(112.dp)
+                    .height(100.dp)
             )
 
             Text(
@@ -156,7 +156,7 @@ fun StopwatchScreen(innerPadding: PaddingValues) {
 
                 StatusIndicator(
                     label = "SISTEMA",
-                    value = "ONLINE",
+                    value = "EN LÍNEA",
                     color = ChronosGreen
                 )
             }
@@ -208,7 +208,7 @@ fun StopwatchScreen(innerPadding: PaddingValues) {
                 border = BorderStroke(1.dp, ChronosAmber)
             ) {
                 Text(
-                    text = "RESET",
+                    text = "REINICIAR",
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp
                 )
@@ -218,7 +218,7 @@ fun StopwatchScreen(innerPadding: PaddingValues) {
         Spacer(modifier = Modifier.height(22.dp))
 
         Text(
-            text = "CHRONOS  /  PRECISION TIME MEASUREMENT",
+            text = "CRONOMETRO  /  SISTEMA DE PRECISIÓN",
             color = ChronosGreen,
             fontSize = 9.sp,
             letterSpacing = 1.2.sp

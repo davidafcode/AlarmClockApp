@@ -48,11 +48,11 @@ fun TimerScreen(innerPadding: PaddingValues) {
     val seconds = remainingSeconds % 60
     val timeText = "%02d:%02d".format(minutes, seconds)
 
-    val backgroundColor = Color(0xFF080A09)
-    val panelColor = Color(0xFF10130F)
-    val accentColor = Color(0xFFFFA500)
-    val textColor = Color(0xFFE9E9DF)
-    val secondaryColor = Color(0xFF78D64B)
+    val backgroundColor = Color(0xFF26001B)
+    val panelColor = Color(0xFFECE5EF)
+    val accentColor = Color(0xFF6D55B5)
+    val textColor = Color(0xFF6D55B5)
+    val secondaryColor = Color(0xFF8B78B8)
 
     Column(
         modifier = Modifier
@@ -72,7 +72,7 @@ fun TimerScreen(innerPadding: PaddingValues) {
                 .padding(12.dp)
         ) {
             Text(
-                text = "CHRONOS // TIME CONTROL",
+                text = "CHRONOS // CONTROL DE TIEMPO",
                 color = textColor,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
@@ -81,10 +81,10 @@ fun TimerScreen(innerPadding: PaddingValues) {
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "TEMPORAL MANAGEMENT SYSTEM",
+                text = "TEMPORIZADOR",
                 color = accentColor,
-                fontSize = 10.sp,
-                letterSpacing = 2.sp
+                fontSize =22.sp,
+                letterSpacing = 6.sp,
             )
         }
 
@@ -97,9 +97,9 @@ fun TimerScreen(innerPadding: PaddingValues) {
                     width = 2.dp,
                     brush = Brush.horizontalGradient(
                         listOf(
-                            Color(0xFFE85B12),
                             accentColor,
-                            secondaryColor
+                            secondaryColor,
+                            accentColor
                         )
                     ),
                     shape = CutCornerShape(16.dp)
@@ -108,7 +108,7 @@ fun TimerScreen(innerPadding: PaddingValues) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "TIME REMAINING",
+                text = "TIEMPO RESTANTE",
                 color = accentColor,
                 fontSize = 13.sp,
                 letterSpacing = 3.sp
@@ -128,9 +128,9 @@ fun TimerScreen(innerPadding: PaddingValues) {
             Text(
                 text = when {
                     remainingSeconds == 0 -> "■ TIME COMPLETED"
-                    isRunning -> "● COUNTDOWN ACTIVE"
-                    remainingSeconds < selectedSeconds -> "Ⅱ SYSTEM PAUSED"
-                    else -> "◆ SYSTEM STANDBY"},
+                    isRunning -> "● CUENTA REGRESIVA ACTIVA"
+                    remainingSeconds < selectedSeconds -> "Ⅱ SISTEMA EN PAUSA"
+                    else -> "◆ SISTEMA EN ESPERA"},
                 color = when {
                     remainingSeconds == 0 -> Color(0xFFFF3B30)
                     isRunning -> secondaryColor
@@ -184,7 +184,7 @@ fun TimerScreen(innerPadding: PaddingValues) {
                 )
             ) {
                 Text(
-                    text = if (isRunning) "PAUSE" else "START",
+                    text = if (isRunning) "PAUSAR" else "INICIAR",
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -203,7 +203,7 @@ fun TimerScreen(innerPadding: PaddingValues) {
                 border = BorderStroke(1.dp, accentColor)
             ) {
                 Text(
-                    text = "RESET",
+                    text = "REINICIAR",
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -211,7 +211,7 @@ fun TimerScreen(innerPadding: PaddingValues) {
 
         // Información técnica
         Text(
-            text = "INTERNAL CONTROL SYSTEM // CHRONOS V1.0",
+            text = "SISTEMA DE CONTROL INTERNO // CHRONOS V1.0",
             color = Color.Gray,
             fontSize = 9.sp,
             letterSpacing = 1.sp
@@ -232,13 +232,13 @@ fun ControlButton(
         shape = CutCornerShape(8.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = Color(0xFF171A14),
-            contentColor = Color(0xFFFFA500),
+            contentColor = Color(0xFFE8E7E4),
             disabledContainerColor = Color(0xFF10130F),
             disabledContentColor = Color.DarkGray
         ),
         border = BorderStroke(
             1.dp,
-            if (enabled) Color(0xFFFFA500)
+            if (enabled) Color(0xFF6D55B5)
             else Color.DarkGray
         )
     ) {
@@ -256,8 +256,8 @@ fun DigitalTimerDisplay(
     timeText: String,
     modifier: Modifier = Modifier
 ) {
-    val activeColor = Color(0xFFFFA500)
-    val inactiveColor = Color(0xFF292719)
+    val activeColor = Color(0xFF6D55B5)
+    val inactiveColor = Color(0xFFD6CADD)
 
     val digits = mapOf(
         '0' to listOf(true, true, true, true, true, true, false),
@@ -273,18 +273,25 @@ fun DigitalTimerDisplay(
     )
 
     Canvas(modifier = modifier) {
-        val digitWidth = size.width * 0.17f
-        val digitHeight = size.height * 0.76f
-        val gap = size.width * 0.035f
-        val colonWidth = size.width * 0.05f
+        val digitCount = timeText.count { it.isDigit() }
+        val colonCount = timeText.count { it == ':' }
 
-        val totalWidth = digitWidth * 4 + gap * 4 + colonWidth
+        val isStopwatch = digitCount > 4
+
+        val digitWidth = size.width * if (isStopwatch) 0.085f else 0.145f
+        val digitHeight = size.height * 0.65f
+        val gap = size.width * if (isStopwatch) 0.012f else 0.03f
+        val colonWidth = size.width * if (isStopwatch) 0.025f else 0.045f
+
+        val totalWidth = digitWidth * digitCount +
+                colonWidth * colonCount +
+                gap * (timeText.length - 1)
+
         val startX = (size.width - totalWidth) / 2f
         val startY = (size.height - digitHeight) / 2f
 
-        val stroke = digitWidth * 0.12f
+        val stroke = digitWidth * 0.11f
         val inset = stroke / 2f
-
         fun drawSegment(
             x1: Float,
             y1: Float,
