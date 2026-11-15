@@ -79,18 +79,6 @@ class MainActivity : ComponentActivity() {
 @Preview(showBackground = true)
 @Composable
 fun ClockScreen(innerPadding: PaddingValues = PaddingValues(0.dp)){
-    /* LocalTime.now() sirve para leer la hora en el instante en el que se le llama
-    * MutableStateOf() se encarga de avisar al motor de renderizado de cuando la variable
-    * currentTime ha cambiado para que se redibuje
-    * remember() se encarga de que la referencia en la RAM de la variable currentTime
-    * no se borre, y se siga leyendo desde el mismo sitio. Sin esto, Compose inicializaría
-    * la variable tod el rato en nuevas posiciones de memoria, y no se pintarían en
-    * pantalla
-    * por último, by es un atajo que hace que cuando lea o escriba en la variable
-    * currentTime, se lea y escriba en currentTime.value. Es una tontería que simplemente
-    * evita tener que escribir .value tod el rato (es decir, si asignasemos el código
-    * directamente a la variable, la variable sería de tipo MutableState en lugar
-    * de un LocalTime*/
     var currentTime by remember{ mutableStateOf(LocalTime.now()) }
 
     LaunchedEffect(Unit) {

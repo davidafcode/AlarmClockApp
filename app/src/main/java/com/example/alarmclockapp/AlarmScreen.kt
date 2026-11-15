@@ -198,7 +198,7 @@ fun AlarmScreen(innerPadding: PaddingValues) {
                             alarmToDelete = null
                         },
                         colors = ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error // <--- Aquí le dices al botón que use el color "error" de tu Theme.kt
+                            contentColor = MaterialTheme.colorScheme.error
                         )
                     ) {
                         Text("Eliminar")
