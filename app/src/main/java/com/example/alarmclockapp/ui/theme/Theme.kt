@@ -19,7 +19,8 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = Pink80,
     background = myBackgroundColor,
     onBackground = myFontColor,
-    onSurface = myFontColor
+    onSurface = myFontColor,
+    error = deleteColor
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -28,7 +29,8 @@ private val LightColorScheme = lightColorScheme(
     tertiary = Pink40,
     background = myBackgroundColor,
     onBackground = myFontColor,
-    onSurface = myFontColor
+    onSurface = myFontColor,
+    error = deleteColor
 )
 
 @Composable

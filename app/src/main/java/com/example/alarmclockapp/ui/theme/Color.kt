@@ -13,3 +13,5 @@ val Pink40 = Color(0xFF7D5260)
 val myBackgroundColor = Color(0xFF26021B)
 
 val myFontColor = Color(0xFFCFBABA)
+
+val deleteColor = Color.Red
